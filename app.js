@@ -84,7 +84,7 @@ function tstr(v){
   return m?(m[1]+':'+m[2]):v.slice(0,5);
 }
 function normalize(e){
-  return {id:String(e.id||''),driver:String(e.driver||''),date:String(e.date||''),start:String(e.start||''),end:String(e.end||''),
+  return {id:String(e.id||''),driver:String(e.driver||''),date:String(e.date||'').slice(0,10),start:tstr(e.start),end:tstr(e.end),
     odoA:num(e.odoA),odoB:num(e.odoB),appKm:(e.appKm===''||e.appKm==null)?null:num(e.appKm),
     revenue:num(e.revenue),spent:num(e.spent),note:String(e.note||''),updatedAt:+(e.updatedAt||0)};
 }
