@@ -1,4 +1,4 @@
-var CACHE='daftar-v2';
+var CACHE='daftar-v3';
 var SHELL=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./favicon.svg'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(SHELL)}).then(function(){return self.skipWaiting()}).catch(function(){}));
