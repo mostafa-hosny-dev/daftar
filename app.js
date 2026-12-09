@@ -1,7 +1,7 @@
 /* دفتر — shift ledger */
 (function(){
 'use strict';
-var API='__API__';
+var API='https://script.google.com/macros/s/AKfycbyzpOjLXbHqWveSnK3_yan2Nh49NqJhnrxKYx7yRF21187uPg4FDrYQHk2LMRtdONFS/exec';
 var K={sh:'df.shifts',q:'df.queue',dr:'df.drivers',last:'df.lastDriver'};
 var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 function $(s,r){return (r||document).querySelector(s)}
@@ -77,6 +77,11 @@ function flush(){
   return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(op)})
     .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json().catch(function(){return {ok:true}})})
     .then(function(j){if(j&&j.ok===false)throw new Error('rejected');queue.shift();save(K.q,queue);return flush()});
+}
+function tstr(v){
+  v=String(v==null?'':v);
+  var m=v.match(/T(\d\d):(\d\d)/);
+  return m?(m[1]+':'+m[2]):v.slice(0,5);
 }
 function normalize(e){
   return {id:String(e.id||''),driver:String(e.driver||''),date:String(e.date||''),start:String(e.start||''),end:String(e.end||''),
