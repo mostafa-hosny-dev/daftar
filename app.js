@@ -215,6 +215,16 @@ function doSave(){
   editId=null;dirty=false;screen='log';
   render();sync();
 }
+function deleteRow(id){
+  var e=null;for(var i=0;i<shifts.length;i++)if(shifts[i].id===id)e=shifts[i];
+  if(!e)return;
+  if(!window.confirm('أحذف شفت '+shortAr(e.date)+'؟'))return;
+  shifts=shifts.filter(function(x){return x.id!==id});
+  save(K.sh,shifts);
+  enqueue({op:'del',id:id});
+  toast('تم الحذف');
+  render();sync();
+}
 function doDelete(){
   if(!editId)return;
   if(!window.confirm('أحذف الشفت ده؟'))return;
@@ -264,7 +274,11 @@ function viewLog(){
           '<div class="emain"><div class="ename">'+esc(driverName(e.driver))+'</div>'+
           '<div class="emeta">'+esc(e.start||'')+' – '+esc(e.end||'')+' · '+hm(c.mins)+' ساعة</div></div>'+
           '<div class="eamt"><div class="enet">'+fmt0(c.net)+'</div>'+
-          '<div class="ekm">'+fmt0(c.km)+' كم · فرق <span dir="ltr">'+(c.gapPct==null?'—':fmt1(c.gapPct)+'%')+'</span></div></div></article>';
+          '<div class="ekm">'+fmt0(c.km)+' كم · فرق <span dir="ltr">'+(c.gapPct==null?'—':fmt1(c.gapPct)+'%')+'</span></div></div>'+
+          '<div class="eacts">'+
+            '<button class="eact" data-edit="'+esc(e.id)+'" aria-label="تعديل" title="تعديل"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>'+
+            '<button class="eact danger" data-delrow="'+esc(e.id)+'" aria-label="حذف" title="حذف"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>'+
+          '</div></article>';
       }).join('');
       var isToday=d===todayISO();
       return '<div class="daylbl">'+(isToday?'اليوم · ':'')+shortAr(d)+'<i></i></div><div class="group">'+items+'</div>';
@@ -487,7 +501,7 @@ function go(s){
   render();
 }
 document.addEventListener('click',function(ev){
-  var n=ev.target.closest?ev.target.closest('[data-nav],[data-drv],[data-add-driver],[data-range],[data-edit],[data-act],[data-save],[data-del],[data-export]'):null;
+  var n=ev.target.closest?ev.target.closest('[data-nav],[data-drv],[data-add-driver],[data-range],[data-delrow],[data-edit],[data-act],[data-save],[data-del],[data-export]'):null;
   if(!n)return;
   if(n.hasAttribute('data-nav')){go(n.getAttribute('data-nav'));return}
   if(n.hasAttribute('data-drv')){
@@ -503,6 +517,7 @@ document.addEventListener('click',function(ev){
     curDriver=id;save(K.last,id);render();return;
   }
   if(n.hasAttribute('data-range')){range=+n.getAttribute('data-range');render();return}
+  if(n.hasAttribute('data-delrow')){deleteRow(n.getAttribute('data-delrow'));return}
   if(n.hasAttribute('data-edit')){editId=n.getAttribute('data-edit');dirty=false;screen='entry';render();return}
   if(n.hasAttribute('data-export')){
     var k=n.getAttribute('data-export');
