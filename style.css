@@ -221,3 +221,9 @@ html.dark .toast{background:var(--accent);color:#04120E}
   #printsheet tr{page-break-inside:avoid}
   @page{size:A4 landscape;margin:10mm}
 }
+
+.eacts{display:flex;align-items:center;gap:2px;margin-inline-start:2px}
+.eact{width:32px;height:32px;display:grid;place-items:center;border:0;background:transparent;color:var(--dim);border-radius:9px;cursor:pointer;padding:0}
+.eact:active{background:var(--line)}
+.eact.danger{color:#e2554f}
+html.dark .eact.danger{color:#ff7a72}
