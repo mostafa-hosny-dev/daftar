@@ -1,4 +1,4 @@
-var CACHE='daftar-v4';
+var CACHE='daftar-v5';
 var SHELL=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./favicon.svg'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(SHELL.map(function(u){return new Request(u,{cache:'reload'})}))}).then(function(){return self.skipWaiting()}).catch(function(){}));
